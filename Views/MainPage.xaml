@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewmodels="clr-namespace:Parcial3_GaleriaMusical.ViewModels"
+             xmlns:drawables="clr-namespace:Parcial3_GaleriaMusical.Drawables"
+             x:Class="Parcial3_GaleriaMusical.Views.MainPage"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}"
+             Title="Galeria Musical">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12" Padding="16">
+
+            <!-- Boton cambiar tema -->
+            <Button Text="{Binding ThemeIcon}"
+                    Command="{Binding ToggleThemeCommand}"
+                    HorizontalOptions="End"
+                    BackgroundColor="Transparent"
+                    FontSize="28"
+                    WidthRequest="50"
+                    HeightRequest="50" />
+
+            <!-- Titulo -->
+            <Label Text="Galeria Musical"
+                   Style="{StaticResource TitleStyle}" />
+
+            <Label Text="Tu reproductor personal"
+                   Style="{StaticResource SubtitleStyle}"
+                   HorizontalOptions="Center" />
+
+            <!-- Visualizador Grafico -->
+            <Border Style="{StaticResource CardStyle}">
+                <GraphicsView x:Name="MusicVisualizer"
+                              HeightRequest="150"
+                              HorizontalOptions="FillAndExpand" />
+            </Border>
+
+            <!-- Estado actual -->
+            <Label Text="{Binding StatusText}"
+                   Style="{StaticResource SubtitleStyle}"
+                   HorizontalOptions="Center"
+                   FontAttributes="Italic" />
+
+            <!-- MediaElement (oculto) -->
+            <toolkit:MediaElement x:Name="Player"
+                                  IsVisible="False"
+                                  ShouldAutoPlay="True" />
+
+            <!-- Controles de reproduccion -->
+            <Border Style="{StaticResource CardStyle}">
+                <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
+                    <Button Text="⏹"
+                            Command="{Binding StopCommand}"
+                            Style="{StaticResource ControlButtonStyle}" />
+                    <Button Text="{Binding PlayPauseIcon}"
+                            Command="{Binding PlayPauseCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            WidthRequest="100" />
+                    <Button Text="⏭"
+                            Command="{Binding NextCommand}"
+                            Style="{StaticResource ControlButtonStyle}" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Lista de canciones -->
+            <Label Text="Canciones"
+                   Style="{StaticResource TitleStyle}"
+                   FontSize="20" />
+
+            <CollectionView ItemsSource="{Binding Songs}"
+                            SelectedItem="{Binding CurrentSong, Mode=TwoWay}"
+                            SelectionMode="Single"
+                            HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Margin="0,4">
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                                <Label Text="{Binding Title}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+                                <Label Text="{Binding Artist}"
+                                       Grid.Row="1"
+                                       FontSize="13"
+                                       TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" />
+                                <Label Grid.RowSpan="2"
+                                       Grid.Column="1"
+                                       VerticalOptions="Center"
+                                       FontSize="12"
+                                       TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}"
+                                       Text="{Binding DurationSeconds, StringFormat='{0}s'}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
